@@ -694,16 +694,72 @@ select option {
     letter-spacing: -0.5px;
 }
 
-/* Alerta visual ao ultrapassar limite da via */
+/* Alerta visual forte ao ultrapassar limite da via (visível na visão periférica) */
 .speed-sign.overspeed {
-    border-color: #ef4444;
-    box-shadow: 0 0 18px rgba(239, 68, 68, 0.95), inset 0 0 6px rgba(239, 68, 68, 0.5);
-    animation: speedPulse 0.7s infinite alternate;
+    background: #dc2626 !important;
+    border-color: #ffffff !important;
+    box-shadow: 0 0 26px rgba(239, 68, 68, 1), 0 0 45px rgba(220, 38, 38, 0.9), inset 0 0 10px rgba(0, 0, 0, 0.35);
+    animation: speedAlertPulse 0.45s infinite alternate;
 }
 
-@keyframes speedPulse {
-    from { transform: scale(1); }
-    to { transform: scale(1.08); }
+.speed-sign.overspeed #speed-limit-val,
+.speed-sign.overspeed .speed-sign-unit {
+    color: #ffffff !important;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+@keyframes speedAlertPulse {
+    from {
+        transform: scale(1);
+        background-color: #dc2626;
+        box-shadow: 0 0 18px rgba(239, 68, 68, 0.9), 0 0 32px rgba(220, 38, 38, 0.7);
+    }
+    to {
+        transform: scale(1.14);
+        background-color: #991b1b;
+        box-shadow: 0 0 32px rgba(255, 60, 60, 1), 0 0 55px rgba(239, 68, 68, 0.95);
+    }
+}
+
+/* Destaque no card de Velocidade durante excesso de velocidade */
+#tel-speed-card.overspeed {
+    border: 2px solid #ef4444 !important;
+    background: rgba(153, 27, 27, 0.45) !important;
+    box-shadow: 0 0 22px rgba(239, 68, 68, 0.75), inset 0 0 14px rgba(220, 38, 38, 0.45) !important;
+    animation: speedCardPulse 0.6s infinite alternate;
+}
+
+#tel-speed-card.overspeed #tel-speed-icon {
+    color: #ff4d4d !important;
+}
+
+#tel-speed-card.overspeed #tel-speed {
+    color: #ff4d4d !important;
+    text-shadow: 0 0 12px rgba(239, 68, 68, 0.9);
+}
+
+.overspeed-alert-badge {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #ef4444;
+    color: #ffffff;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.9);
+}
+
+@keyframes speedCardPulse {
+    from {
+        border-color: #ef4444;
+        box-shadow: 0 0 14px rgba(239, 68, 68, 0.65), inset 0 0 10px rgba(220, 38, 38, 0.35);
+    }
+    to {
+        border-color: #fca5a5;
+        box-shadow: 0 0 28px rgba(239, 68, 68, 1), inset 0 0 18px rgba(220, 38, 38, 0.65);
+    }
 }
 
 /* Container do Letreiro Estilo Painel Ticker Contínuo */

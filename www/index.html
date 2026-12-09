@@ -314,13 +314,14 @@
                 <!-- Grid de Status do Veículo -->
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
 
-                    <div class="card"
+                    <div id="tel-speed-card" class="card"
                         style="text-align: center; padding: 15px; background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(5px);">
-                        <i class="fa fa-tachometer-alt"
+                        <i id="tel-speed-icon" class="fa fa-tachometer-alt"
                             style="font-size: 1.4rem; color: var(--accent-blue); margin-bottom: 8px;"></i>
                         <h3 style="font-size: 0.85rem; color: var(--text-secondary); text-transform: uppercase;">
                             Velocidade</h3>
                         <p id="tel-speed" style="font-size: 1.4rem; font-weight: bold; margin-top: 8px;">0 km/h</p>
+                        <span id="tel-overspeed-badge" class="overspeed-alert-badge" style="display: none;"><i class="fa fa-exclamation-triangle"></i> ACIMA DO LIMITE</span>
                     </div>
 
                     <div class="card"
@@ -1267,7 +1268,6 @@
         }
     </script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lz-string/1.5.0/lz-string.min.js"></script>
-    <script src="js/atk_save.js"></script>
     <script src="js/app.js"></script>
     <script>
         // Função utilitária no HTML para limpar histórico de teste durante o desenvolvimento

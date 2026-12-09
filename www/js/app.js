@@ -3186,6 +3186,7 @@ window.toggleTelemetry = function() {
         badge.textContent = "DESCONECTADO";
         badge.style.background = "var(--text-secondary)";
         dashboard.style.opacity = "0.5";
+        setOverspeedAlertState(false);
         
         customAlert("Radar de Telemetria Desconectado.", 'success');
     } else {
@@ -3285,6 +3286,18 @@ function fetchTelemetryData(url) {
     }
 }
 
+/**
+ * Ativa ou desativa o destaque visual de excesso de velocidade na placa e no card.
+ */
+function setOverspeedAlertState(isOverspeed) {
+    const sign = document.getElementById('speed-limit-sign');
+    const card = document.getElementById('tel-speed-card');
+    const badge = document.getElementById('tel-overspeed-badge');
+    if (sign) sign.classList.toggle('overspeed', isOverspeed);
+    if (card) card.classList.toggle('overspeed', isOverspeed);
+    if (badge) badge.style.display = isOverspeed ? 'inline-block' : 'none';
+}
+
 function updateTelemetryUI(data) {
     if (!data) return;
 
@@ -3326,7 +3339,7 @@ function updateTelemetryUI(data) {
             
             document.getElementById('tel-damage').textContent = dmg + "%";
             
-            // Atualiza Limite de Velocidade da Via (Placa de Trânsito)
+            // Atualiza Limite de Velocidade da Via (Placa de Trânsito) e alerta visual de excesso
             const speedLimitSign = document.getElementById('speed-limit-sign');
             const speedLimitVal = document.getElementById('speed-limit-val');
             if (speedLimitSign && speedLimitVal) {
@@ -3337,14 +3350,10 @@ function updateTelemetryUI(data) {
                 const currentSpeedNum = Number(speedKmh) || 0;
                 if (limit > 0) {
                     speedLimitVal.textContent = limit;
-                    if (currentSpeedNum > (limit + 1)) {
-                        speedLimitSign.classList.add('overspeed');
-                    } else {
-                        speedLimitSign.classList.remove('overspeed');
-                    }
+                    setOverspeedAlertState(currentSpeedNum > (limit + 1));
                 } else {
                     speedLimitVal.textContent = "--";
-                    speedLimitSign.classList.remove('overspeed');
+                    setOverspeedAlertState(false);
                 }
             }
         } else if (isGameConnected) {
@@ -3352,15 +3361,15 @@ function updateTelemetryUI(data) {
             document.getElementById('tel-speed').textContent = "0 km/h";
             document.getElementById('tel-fuel').textContent = "OFF";
             document.getElementById('tel-damage').textContent = "OFF";
+            setOverspeedAlertState(false);
         } else {
             // Jogo não conectado
             document.getElementById('tel-speed').textContent = "0 km/h";
             document.getElementById('tel-fuel').textContent = "---";
             document.getElementById('tel-damage').textContent = "---";
             const speedLimitValReset = document.getElementById('speed-limit-val');
-            const speedLimitSignReset = document.getElementById('speed-limit-sign');
             if (speedLimitValReset) speedLimitValReset.textContent = "--";
-            if (speedLimitSignReset) speedLimitSignReset.classList.remove('overspeed');
+            setOverspeedAlertState(false);
         }
     }
 
