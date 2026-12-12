@@ -739,16 +739,20 @@ select option {
 }
 
 .overspeed-alert-badge {
-    display: inline-block;
-    margin-top: 6px;
-    padding: 3px 8px;
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    padding: 1px 6px;
     border-radius: 999px;
     background: #ef4444;
     color: #ffffff;
-    font-size: 0.68rem;
+    font-size: 0.58rem;
     font-weight: 800;
-    letter-spacing: 0.5px;
-    box-shadow: 0 0 10px rgba(239, 68, 68, 0.9);
+    letter-spacing: 0.4px;
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.9);
+    pointer-events: none;
 }
 
 @keyframes speedCardPulse {
