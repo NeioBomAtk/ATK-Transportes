@@ -100,6 +100,29 @@ const server = http.createServer(async (request, response) => {
         return;
     }
 
+    if (request.method === 'GET' && requestUrl.pathname === '/telemetry') {
+        const proxyReq = http.get('http://127.0.0.1:25555/api/ets2/telemetry', { timeout: 2000 }, (proxyRes) => {
+            let body = '';
+            proxyRes.setEncoding('utf8');
+            proxyRes.on('data', chunk => { body += chunk; });
+            proxyRes.on('end', () => {
+                response.writeHead(proxyRes.statusCode || 200, {
+                    'Content-Type': 'application/json; charset=utf-8',
+                    'Cache-Control': 'no-store'
+                });
+                response.end(body);
+            });
+        });
+        proxyReq.on('timeout', () => {
+            proxyReq.destroy();
+            sendJson(response, 504, { error: 'Timeout ao consultar telemetria.' });
+        });
+        proxyReq.on('error', () => {
+            sendJson(response, 502, { error: 'Servidor de telemetria offline.' });
+        });
+        return;
+    }
+
     if (request.method === 'GET' && requestUrl.pathname === '/info') {
         const origin = request.headers.origin;
         if (!isLoopback(request.socket.remoteAddress) || (origin && origin !== 'null')) {

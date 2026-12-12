@@ -3275,7 +3275,7 @@ function fetchTelemetryData(url) {
             }
         );
     } else {
-        // Web standard fetch para Desktop/Browser (com fallback automatico para localhost no PC)
+        // Web standard fetch para Desktop/Browser (com fallback automatico via proxy local sem CORS)
         fetch(url, { mode: 'cors' })
             .then(response => {
                 if (!response.ok) throw new Error("HTTP " + response.status);
@@ -3283,18 +3283,13 @@ function fetchTelemetryData(url) {
             })
             .then(onDataSuccess)
             .catch(err => {
-                const isLocalhost = /127\.0\.0\.1|localhost/i.test(url);
-                if (!isLocalhost) {
-                    fetch('http://127.0.0.1:25555/api/ets2/telemetry', { mode: 'cors' })
-                        .then(res => {
-                            if (!res.ok) throw new Error("HTTP " + res.status);
-                            return res.json();
-                        })
-                        .then(onDataSuccess)
-                        .catch(() => onDataError(err));
-                } else {
-                    onDataError(err);
-                }
+                fetch('http://127.0.0.1:25556/telemetry', { mode: 'cors' })
+                    .then(res => {
+                        if (!res.ok) throw new Error("HTTP " + res.status);
+                        return res.json();
+                    })
+                    .then(onDataSuccess)
+                    .catch(() => onDataError(err));
             });
     }
 }
